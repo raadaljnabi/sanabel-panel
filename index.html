@@ -588,6 +588,7 @@ header .hbell+.uchip,header .hbell+.ib{display:inline-flex}
 #ntp:not([hidden]){animation:pgup .25s ease both}
 @media (prefers-reduced-motion:reduce){#pgl,#pgl *,.pgin *{animation:none!important}#pgl{display:none}}
 .subt{font-size:clamp(18px,2.2vw,26px);font-weight:800;margin-inline-start:6px;flex:1}.subar{color:var(--ac);font-weight:800;font-size:20px;padding-inline-start:10px}select.parsel{max-width:190px;flex:0 1 auto}
+.bsl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.bsl button{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}.bsl button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.bsc{border:2px solid color-mix(in srgb,var(--ac) 35%,transparent)}em.btag{font-style:normal;background:var(--ac);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;margin-inline-start:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -742,7 +743,7 @@ else if(tab==='prn'){h+=printTab()}
 else if(tab==='add'){h+=addonsTab()}
 else if(tab==='cats'){
 var TOP=topCats();h+='<section class="card"><h3>إضافة قسم جديد <small>تكدر تخليه قسم رئيسي، أو قسم فرعي داخل قسم ثاني</small></h3><div class="row" style="flex-wrap:wrap"><input type="text" id="newcat" placeholder="مثلاً: عيد الأم، أو: عجينة سكر"><select id="newpar"><option value="">قسم رئيسي</option>'+TOP.map(function(i){return'<option value="'+S.cats[i].id+'">داخل «'+esc(S.cats[i].name)+'»</option>'}).join('')+'</select><button class="pri" data-a="addcat">+ إضافة</button></div></section>'+
-'<section class="card"><h3>الأقسام <small>اضغط على صورة القسم حتى تغيّرها، ورتّبها بالأسهم</small></h3><input type="file" id="covf" accept="image/*" hidden>'+(S.cats.length?S.cats.map(function(c,i){return'<div class="lr"><button class="th0 cov" data-a="cover" data-i="'+i+'" title="تغيير صورة القسم">'+((c.cover||c.imgs[0])?'<img src="'+(c.cover||c.imgs[0].src)+'" alt="">':'')+'<i>'+ico(I.cam,14)+'</i></button>'+(c.cover?'<button class="lnk" data-a="delcov" data-i="'+i+'">إزالة الصورة</button>':'')+(isTop(c)?'':'<span class="subar" aria-hidden="true">↳</span>')+'<input type="text" value="'+esc(c.name)+'" data-a="ren" data-i="'+i+'"><select class="parsel" data-a="par" data-i="'+i+'" title="مكان القسم"'+(kids(i).length?' disabled':'')+'><option value="">رئيسي'+(kids(i).length?' ('+kids(i).length+' فرعي)':'')+'</option>'+TOP.filter(function(j){return j!==i}).map(function(j){return'<option value="'+S.cats[j].id+'"'+(c.par===S.cats[j].id?' selected':'')+'>داخل «'+esc(S.cats[j].name)+'»</option>'}).join('')+'</select><span class="mut nw">'+c.imgs.length+' صورة</span><div class="mv"><button class="sq" data-a="mvc" data-i="'+i+'" data-d="-1" aria-label="لفوك"'+(i===0?' disabled':'')+'>▲</button><button class="sq" data-a="mvc" data-i="'+i+'" data-d="1" aria-label="لجوه"'+(i===S.cats.length-1?' disabled':'')+'>▼</button></div><button class="dng" data-a="delcat" data-i="'+i+'">حذف</button></div>'}).join(''):'<p class="mut">لا توجد أقسام بعد</p>')+'</section>'}
+'<section class="card"><h3>الأقسام <small>اضغط على صورة القسم حتى تغيّرها، ورتّبها بالأسهم</small></h3><input type="file" id="covf" accept="image/*" hidden>'+(S.cats.length?S.cats.map(function(c,i){return'<div class="lr"><button class="th0 cov" data-a="cover" data-i="'+i+'" title="تغيير صورة القسم">'+((c.cover||c.imgs[0])?'<img src="'+(c.cover||c.imgs[0].src)+'" alt="">':'')+'<i>'+ico(I.cam,14)+'</i></button>'+(c.cover?'<button class="lnk" data-a="delcov" data-i="'+i+'">إزالة الصورة</button>':'')+(isTop(c)?'':'<span class="subar" aria-hidden="true">↳</span>')+'<input type="text" value="'+esc(c.name)+'" data-a="ren" data-i="'+i+'"><select class="parsel" data-a="par" data-i="'+i+'" title="مكان القسم"'+(kids(i).length?' disabled':'')+'><option value="">رئيسي'+(kids(i).length?' ('+kids(i).length+' فرعي)':'')+'</option>'+TOP.filter(function(j){return j!==i}).map(function(j){return'<option value="'+S.cats[j].id+'"'+(c.par===S.cats[j].id?' selected':'')+'>داخل «'+esc(S.cats[j].name)+'»</option>'}).join('')+'</select>'+((S.bases||[]).length?'<select class="parsel" data-a="cbase" data-i="'+i+'" title="الأساس"><option value="">'+(isTop(c)?'الأساس: العامة':'الأساس: مثل الرئيسي')+'</option>'+S.bases.map(function(bb){return'<option value="'+bb.id+'"'+(c.base===bb.id?' selected':'')+'>الأساس: '+esc(bb.n||'')+'</option>'}).join('')+'</select>':'')+'<span class="mut nw">'+c.imgs.length+' صورة</span><div class="mv"><button class="sq" data-a="mvc" data-i="'+i+'" data-d="-1" aria-label="لفوك"'+(i===0?' disabled':'')+'>▲</button><button class="sq" data-a="mvc" data-i="'+i+'" data-d="1" aria-label="لجوه"'+(i===S.cats.length-1?' disabled':'')+'>▼</button></div><button class="dng" data-a="delcat" data-i="'+i+'">حذف</button></div>'}).join(''):'<p class="mut">لا توجد أقسام بعد</p>')+'</section>'}
 else if(tab==='imgs'){var c=S.cats[ac];
 h+='<section class="card"><h3>القسم</h3><div class="row"><select id="selcat">'+S.cats.map(function(x,i){return'<option value="'+i+'"'+(i===ac?' selected':'')+'>'+esc(catLabel(i))+' ('+x.imgs.length+')</option>'}).join('')+'</select><button class="pri" data-a="pick">+ إضافة صور</button><input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="rep" accept="image/*" hidden></div></section>';
 h+=c?(c.imgs.length?'<div class="grid">'+c.imgs.map(function(m,k){return'<div class="it"><div class="itim"><img src="'+m.src+'" alt=""><button class="chg" data-a="rep" data-k="'+k+'">'+ico(I.cam,16)+'تغيير الصورة</button></div><input type="text" value="'+esc(m.cap||'')+'" placeholder="اسم التصميم" data-a="cap" data-k="'+k+'"><textarea rows="2" placeholder="الوصف (اختياري): مثلاً كيك شوكولاتة بالفراولة" data-a="desc" data-k="'+k+'">'+esc(m.desc||'')+'</textarea>'+sizesUI(m,k)+'<div class="itf"><div class="mv"><button class="sq" data-a="mvi" data-k="'+k+'" data-d="-1" aria-label="تقديم"'+(k===0?' disabled':'')+'>▲</button><button class="sq" data-a="mvi" data-k="'+k+'" data-d="1" aria-label="تأخير"'+(k===c.imgs.length-1?' disabled':'')+'>▼</button></div><button class="dng" data-a="delimg" data-k="'+k+'">حذف الصورة</button></div></div>'}).join('')+'</div>':'<section class="card"><p class="mut">هذا القسم فارغ، اضغط «إضافة صور».</p></section>'):'<section class="card"><p class="mut">أضف قسماً أولاً</p></section>'}
@@ -815,6 +816,7 @@ if(a==='ren'){S.cats[+t.dataset.i].name=t.value.trim()||'قسم';save()}
 else if(a==='cap'){S.cats[ac].imgs[+t.dataset.k].cap=t.value;save()}
 else if(a==='desc'){S.cats[ac].imgs[+t.dataset.k].desc=t.value.trim();save()}
 else if(t.id==='selcat'){ac=+t.value;render()}
+else if(a==='cbase'){var bc=S.cats[+t.dataset.i];if(!bc)return;if(t.value)bc.base=t.value;else delete bc.base;save();render();toast('تم ربط الأساس')}
 else if(a==='par'){var pc=S.cats[+t.dataset.i];if(!pc)return;if(t.value)pc.par=t.value;else delete pc.par;save();render();toast(t.value?'صار قسم فرعي':'صار قسم رئيسي')}
 else if(a==='sn'){S.cats[ac].imgs[+t.dataset.k].sizes[+t.dataset.s].n=t.value.trim();save()}
 else if(a==='sp'){S.cats[ac].imgs[+t.dataset.k].sizes[+t.dataset.s].p=+t.value||0;save()}
@@ -867,9 +869,13 @@ function findItem(o){for(var i=0;i<S.cats.length;i++){var c=S.cats[i];for(var j=
 /* ---- Cake page ---- */
 var PD=null;
 function pItem(){var c=S.cats[PD.c];return c&&c.imgs[PD.k]}
-function pAdds(){return S.addons.filter(function(a){return PD.ad[a.id]}).map(function(a){return{id:a.id,n:a.n,p:+a.p||0,ph:a.ph,cnt:a.cnt,c:a.cnt?+PD.ad[a.id]:0}})}
-function pTier(){var f=(S.tiers||[]).filter(function(x){return x.id===PD.tier})[0];return f?{n:f.n,p:+f.p||0}:null}
-function pFill(){var f=S.fills.filter(function(x){return x.id===PD.fill})[0];return f?{n:f.n,p:+f.p||0}:null}
+function pAdds(){return OB().addons.filter(function(a){return PD.ad[a.id]}).map(function(a){return{id:a.id,n:a.n,p:+a.p||0,ph:a.ph,cnt:a.cnt,c:a.cnt?+PD.ad[a.id]:0}})}
+function baseOf(i){var c=S.cats[i];if(!c)return null;var id=c.base;if(!id&&!isTop(c)){var p=S.cats[catIdx(c.par)];id=p&&p.base}return id?(S.bases||[]).filter(function(b){return b.id===id})[0]||null:null}
+function OB(){var b=PD?baseOf(PD.c):null;return b||S}
+var eb='';function OE(){var b=eb?(S.bases||[]).filter(function(x){return x.id===eb})[0]:null;if(!b)eb='';return b||S}
+function cloneL(L){return JSON.parse(JSON.stringify(L||[]))}
+function pTier(){var f=(OB().tiers||[]).filter(function(x){return x.id===PD.tier})[0];return f?{n:f.n,p:+f.p||0}:null}
+function pFill(){var f=OB().fills.filter(function(x){return x.id===PD.fill})[0];return f?{n:f.n,p:+f.p||0}:null}
 function pBase(){var s=sizes(pItem())[PD.size];return s?(+s.p||0):0}
 function pTotal(){var f=pFill(),tr=pTier(),per=pBase()+(f?f.p:0)+(tr?tr.p:0),one=0;pAdds().forEach(function(a){if(a.cnt)one+=a.p*a.c;else per+=a.p});return per*PD.qty+one}
 function openPD(c,k){var it=S.cats[c]&&S.cats[c].imgs[k];if(!it)return;closeLB(true);clearInterval(timer);
@@ -885,8 +891,8 @@ return'<div class="pds" id="pds"><div class="pdw"><div class="pdimg"><img src="'
 '<div class="pdh"><h2>'+esc(it.cap||'')+'</h2>'+(price?'<div class="pdp">'+(PD.size<0&&ps.length>1?'<small>يبدأ من </small>':'')+fmt(price)+' <small>'+cur()+'</small></div>':'')+'</div>'+
 (it.desc?'<p class="pdd">'+esc(it.desc)+'</p>':'')+
 (L.length?'<h4>اختر الحجم</h4><div class="szs">'+L.map(function(s,j){return'<button class="'+(j===PD.size?'on':'')+'" data-a="psz" data-i="'+j+'"><span>'+esc(s.n||'—')+'</span>'+(s.p?'<small>'+fmt(s.p)+' '+cur()+'</small>':'')+'</button>'}).join('')+'</div>':'')+
-(S.fills.length?'<h4>اختر الحشوة'+(S.fillReq?'':' <small>اختياري</small>')+'</h4><div class="szs fls">'+S.fills.map(function(f){return'<button class="'+(PD.fill===f.id?'on':'')+'" data-a="pfill" data-id="'+f.id+'"><span>'+esc(f.n)+'</span>'+(+f.p?'<small>+ '+fmt(f.p)+'</small>':'')+'</button>'}).join('')+'</div>':'')+((S.tiers||[]).length?'<h4>عدد الطوابق'+(S.tierReq?'':' <small>اختياري</small>')+'</h4><div class="szs tis">'+S.tiers.map(function(f){return'<button class="'+(PD.tier===f.id?'on':'')+'" data-a="ptier" data-id="'+f.id+'"><span>'+esc(f.n)+'</span>'+(+f.p?'<small>+ '+fmt(f.p)+'</small>':'')+'</button>'}).join('')+'</div>':'')+
-(S.addons.length?'<h4>الإضافات <small>اختياري</small></h4><div class="ads">'+S.addons.map(function(a){var c=+PD.ad[a.id]||0;
+(OB().fills.length?'<h4>اختر الحشوة'+(S.fillReq?'':' <small>اختياري</small>')+'</h4><div class="szs fls">'+OB().fills.map(function(f){return'<button class="'+(PD.fill===f.id?'on':'')+'" data-a="pfill" data-id="'+f.id+'"><span>'+esc(f.n)+'</span>'+(+f.p?'<small>+ '+fmt(f.p)+'</small>':'')+'</button>'}).join('')+'</div>':'')+((OB().tiers||[]).length?'<h4>عدد الطوابق'+(S.tierReq?'':' <small>اختياري</small>')+'</h4><div class="szs tis">'+OB().tiers.map(function(f){return'<button class="'+(PD.tier===f.id?'on':'')+'" data-a="ptier" data-id="'+f.id+'"><span>'+esc(f.n)+'</span>'+(+f.p?'<small>+ '+fmt(f.p)+'</small>':'')+'</button>'}).join('')+'</div>':'')+
+(OB().addons.length?'<h4>الإضافات <small>اختياري</small></h4><div class="ads">'+OB().addons.map(function(a){var c=+PD.ad[a.id]||0;
 if(a.cnt)return'<div class="adr cntr'+(c?' on':'')+'"><span class="nm">'+esc(a.n)+'<small>'+(+a.p?fmt(a.p)+' '+cur()+' للواحدة':'مجاناً')+'</small></span><div class="stp"><button data-a="adm" data-id="'+a.id+'" aria-label="أقل"'+(c?'':' disabled')+'>−</button><em>'+c+'</em><button data-a="adpl" data-id="'+a.id+'" aria-label="أكثر">+</button></div>'+(c&&+a.p?'<b>'+fmt(a.p*c)+'</b>':'')+'</div>';
 return'<button class="adr'+(c?' on':'')+'" data-a="pad" data-id="'+a.id+'"><span class="ck"></span><span class="nm">'+esc(a.n)+(a.ph?' <small>📷</small>':'')+'</span><b>'+(+a.p?'+ '+fmt(a.p)+' '+cur():'مجاناً')+'</b></button>'}).join('')+'</div>':'')+
 '<h4>صور للكيك <small>اختياري: لحد 3 صور، للطباعة على الكيك أو كتصميم مطلوب</small></h4>'+phSec()+
@@ -969,13 +975,18 @@ return'<div class="oc st-'+o.st+'"><div class="och"><b class="ono" dir="ltr">#'+
 '<button class="wab sm" data-a="'+(o.st==='ready'?'owr':'opdf')+'" data-id="'+o.id+'" aria-label="واتساب" title="'+(o.st==='ready'?'إبلاغ الزبون أن الطلب جاهز':'إرسال الوصل PDF')+'">'+ico(I.wa,16)+'</button><button class="ib sm" data-a="orc" data-id="'+o.id+'">الوصل</button>'+(canCancel()&&o.st!=='done'&&o.st!=='cancel'?'<button class="ghost sm" data-a="ocan" data-id="'+o.id+'">إلغاء</button>':'')+(isAdmin()?'<button class="dng sm" data-a="odel" data-id="'+o.id+'" aria-label="حذف الطلب">✕</button>':'')+'</div></div></div>'}
 function olistHTML(){var L=ordFilter();return L.length?L.map(ordCard).join(''):'<div class="card mut oempty">'+(S.orders.length?'ماكو طلبات بهالفلتر':'ماكو طلبات بعد.<br>الحجز يصير من شاشة العرض: اختار كيكة ← احجز الآن')+'</div>'}
 function ordersTab(){return'<section class="card"><div class="ofl">'+seg('of',[['act','النشطة'],['today','اليوم'],['tom','غداً'],['ready','الجاهزة'],['done','المسلّمة'],['debt','الديون'],['cancel','الملغية'],['all','الكل']],oF)+'</div><input type="search" id="osq" placeholder="بحث بالاسم أو الهاتف أو رقم الطلب" value="'+esc(oQ)+'" style="margin-top:12px"></section><div class="olist" id="olist">'+olistHTML()+'</div>'}
-function addonsTab(){return'<section class="card"><h3>الخصم عند التسليم <small>إذا ممنوع: المبلغ الناقص يصير دين على الزبون بس</small></h3>'+seg('discon',[[1,'مسموح'],[0,'ممنوع']],S.discOn?1:0)+'</section><section class="card"><h3>الحجز من شاشة العرض</h3>'+seg('ordon',[[1,'مفعّل'],[0,'متوقف']],S.orderOn?1:0)+'<p class="mut" style="margin-top:8px">إذا مفعّل، الضغط على أي كيكة يفتح صفحتها مع زر «احجز الآن».</p><p class="mut" style="margin-top:8px">شكل الوصل والفاتورة من «الطباعة» بالقائمة.</p></section>'+
-'<section class="card"><h3>الإضافات <small>تظهر للزبون بصفحة الكيكة، والسعر 0 يعني مجاناً</small></h3>'+(S.addons.length?S.addons.map(function(a,i){return'<div class="lr"><input type="text" value="'+esc(a.n)+'" data-a="adn" data-i="'+i+'" placeholder="اسم الإضافة"><input type="number" class="adp" value="'+(a.p||'')+'" data-a="adp" data-i="'+i+'" placeholder="السعر"><label class="cbx"><input type="checkbox" data-a="adcnt" data-i="'+i+'"'+(a.cnt?' checked':'')+'> بالعدد</label><label class="cbx"><input type="checkbox" data-a="adph" data-i="'+i+'"'+(a.ph?' checked':'')+'> تحتاج صورة</label><button class="dng" data-a="delad" data-i="'+i+'">حذف</button></div>'}).join(''):'<p class="mut">ماكو إضافات</p>')+'<div style="margin-top:12px"><button class="pri" data-a="addad">+ إضافة جديدة</button></div><p class="mut" style="margin-top:10px">«بالعدد» يعني الزبون يختار كم واحدة (مثل الشموع) والسعر للواحدة.</p></section>'+
-'<section class="card"><h3>الحشوات <small>يختارها الزبون مع الكيكة، والسعر 0 يعني بدون زيادة</small></h3>'+seg('fillreq',[[1,'اختيار الحشوة إجباري'],[0,'اختياري']],S.fillReq?1:0)+'<div style="margin-top:10px">'+
-(S.fills.length?S.fills.map(function(f,i){return'<div class="lr"><input type="text" value="'+esc(f.n)+'" data-a="fn" data-i="'+i+'" placeholder="اسم الحشوة"><input type="number" class="adp" value="'+(f.p||'')+'" data-a="fp" data-i="'+i+'" placeholder="زيادة بالسعر"><button class="dng" data-a="delfill" data-i="'+i+'">حذف</button></div>'}).join(''):'<p class="mut">ماكو حشوات، وما راح يطلع اختيار الحشوة للزبون.</p>')+
+function bTag(){var c=OE();return c===S?'':' <em class="btag">'+esc(c.n||'')+'</em>'}
+function baseCard(){var B=S.bases||[],cur=OE(),used=cur===S?[]:S.cats.map(function(c,i){return baseOf(i)===cur?catLabel(i):''}).filter(Boolean);
+return'<section class="card bsc"><h3>الأساس <small>كل أساس (مثل عجينة سكر أو كريمة) إله حشوات وطوابق وإضافات بأسعاره الخاصة</small></h3><div class="bsl"><button class="'+(cur===S?'on':'')+'" data-a="eb" data-v="">القائمة العامة</button>'+B.map(function(b){return'<button class="'+(cur===b?'on':'')+'" data-a="eb" data-v="'+b.id+'">'+esc(b.n||'بدون اسم')+'</button>'}).join('')+'<button class="ib" data-a="addbase">+ أساس جديد</button></div>'+
+(cur===S?'<p class="mut" style="margin-top:10px">القائمة العامة تنطبق على كل قسم ما مربوط بأساس.'+(B.length?' تربط القسم بأساس من تبويب «الأقسام».':'')+'</p>':
+'<div class="row" style="margin-top:12px;flex-wrap:wrap"><input type="text" value="'+esc(cur.n)+'" data-a="bn" placeholder="اسم الأساس، مثلاً: عجينة سكر"><button class="dng" data-a="delbase">حذف الأساس</button></div><p class="mut" style="margin-top:8px">'+(used.length?'مربوط بـ: <b>'+used.map(esc).join('، ')+'</b>':'⚠️ ما مربوط بأي قسم بعد. اربطه من تبويب «الأقسام».')+'</p><p class="mut">الي تعدّله جوّه يخص <b>'+esc(cur.n)+'</b> بس.</p>')+'</section>'}
+function addonsTab(){return baseCard()+'<section class="card"><h3>الخصم عند التسليم <small>إذا ممنوع: المبلغ الناقص يصير دين على الزبون بس</small></h3>'+seg('discon',[[1,'مسموح'],[0,'ممنوع']],S.discOn?1:0)+'</section><section class="card"><h3>الحجز من شاشة العرض</h3>'+seg('ordon',[[1,'مفعّل'],[0,'متوقف']],S.orderOn?1:0)+'<p class="mut" style="margin-top:8px">إذا مفعّل، الضغط على أي كيكة يفتح صفحتها مع زر «احجز الآن».</p><p class="mut" style="margin-top:8px">شكل الوصل والفاتورة من «الطباعة» بالقائمة.</p></section>'+
+'<section class="card"><h3>الإضافات'+bTag()+' <small>تظهر للزبون بصفحة الكيكة، والسعر 0 يعني مجاناً</small></h3>'+(OE().addons.length?OE().addons.map(function(a,i){return'<div class="lr"><input type="text" value="'+esc(a.n)+'" data-a="adn" data-i="'+i+'" placeholder="اسم الإضافة"><input type="number" class="adp" value="'+(a.p||'')+'" data-a="adp" data-i="'+i+'" placeholder="السعر"><label class="cbx"><input type="checkbox" data-a="adcnt" data-i="'+i+'"'+(a.cnt?' checked':'')+'> بالعدد</label><label class="cbx"><input type="checkbox" data-a="adph" data-i="'+i+'"'+(a.ph?' checked':'')+'> تحتاج صورة</label><button class="dng" data-a="delad" data-i="'+i+'">حذف</button></div>'}).join(''):'<p class="mut">ماكو إضافات</p>')+'<div style="margin-top:12px"><button class="pri" data-a="addad">+ إضافة جديدة</button></div><p class="mut" style="margin-top:10px">«بالعدد» يعني الزبون يختار كم واحدة (مثل الشموع) والسعر للواحدة.</p></section>'+
+'<section class="card"><h3>الحشوات'+bTag()+' <small>يختارها الزبون مع الكيكة، والسعر 0 يعني بدون زيادة</small></h3>'+seg('fillreq',[[1,'اختيار الحشوة إجباري'],[0,'اختياري']],S.fillReq?1:0)+'<div style="margin-top:10px">'+
+(OE().fills.length?OE().fills.map(function(f,i){return'<div class="lr"><input type="text" value="'+esc(f.n)+'" data-a="fn" data-i="'+i+'" placeholder="اسم الحشوة"><input type="number" class="adp" value="'+(f.p||'')+'" data-a="fp" data-i="'+i+'" placeholder="زيادة بالسعر"><button class="dng" data-a="delfill" data-i="'+i+'">حذف</button></div>'}).join(''):'<p class="mut">ماكو حشوات، وما راح يطلع اختيار الحشوة للزبون.</p>')+
 '</div><div style="margin-top:12px"><button class="pri" data-a="addfill">+ حشوة جديدة</button></div><p class="mut" style="margin-top:10px">سعر الحشوة ينضاف على كل قطعة كيك.</p></section>'+
-'<section class="card"><h3>عدد الطوابق <small>يختاره الزبون ويّا الحشوة، والسعر 0 يعني بدون زيادة</small></h3>'+seg('tierreq',[[1,'اختيار الطوابق إجباري'],[0,'اختياري']],S.tierReq?1:0)+'<div style="margin-top:10px">'+
-((S.tiers||[]).length?S.tiers.map(function(f,i){return'<div class="lr"><input type="text" value="'+esc(f.n)+'" data-a="tn" data-i="'+i+'" placeholder="مثلاً: 4 طوابق"><input type="number" class="adp" value="'+(f.p||'')+'" data-a="tp" data-i="'+i+'" placeholder="زيادة بالسعر"><button class="dng" data-a="deltier" data-i="'+i+'">حذف</button></div>'}).join(''):'<p class="mut">ماكو خيارات طوابق، وما راح يطلع هذا الاختيار للزبون.</p>')+
+'<section class="card"><h3>عدد الطوابق'+bTag()+' <small>يختاره الزبون ويّا الحشوة، والسعر 0 يعني بدون زيادة</small></h3>'+seg('tierreq',[[1,'اختيار الطوابق إجباري'],[0,'اختياري']],S.tierReq?1:0)+'<div style="margin-top:10px">'+
+((OE().tiers||[]).length?OE().tiers.map(function(f,i){return'<div class="lr"><input type="text" value="'+esc(f.n)+'" data-a="tn" data-i="'+i+'" placeholder="مثلاً: 4 طوابق"><input type="number" class="adp" value="'+(f.p||'')+'" data-a="tp" data-i="'+i+'" placeholder="زيادة بالسعر"><button class="dng" data-a="deltier" data-i="'+i+'">حذف</button></div>'}).join(''):'<p class="mut">ماكو خيارات طوابق، وما راح يطلع هذا الاختيار للزبون.</p>')+
 '</div><div style="margin-top:12px"><button class="pri" data-a="addtier">+ خيار جديد</button></div><p class="mut" style="margin-top:10px">سعر الطوابق ينضاف على كل قطعة كيك.</p></section>'}
 
 /* ---- Events ---- */
@@ -993,8 +1004,8 @@ else if(a==='pfill'&&PD){PD.fill=PD.fill===b.dataset.id&&!S.fillReq?null:b.datas
 else if(a==='phpick')$('#phf').click();else if(a==='phdel'&&PD){PD.photo=null;drawPD()}
 else if(a==='phview'&&PD)openLBsrc(PD.photo,'صورة الزبون');else if(a==='pdzoom'&&PD){var it=pItem();openLBsrc(it.src,it.cap)}
 else if(a==='pbook'&&PD){var it2=pItem();if(sizes(it2).length&&PD.size<0){toast('اختار الحجم أول');var z=$('.szs');if(z)z.scrollIntoView({behavior:'smooth',block:'center'});return}
-if(S.fills.length&&S.fillReq&&!PD.fill){toast('اختار الحشوة أول');var fz=$('.fls');if(fz)fz.scrollIntoView({behavior:'smooth',block:'center'});return}
-if((S.tiers||[]).length&&S.tierReq&&!PD.tier){toast('اختار عدد الطوابق');var tz=$('.tis');if(tz)tz.scrollIntoView({behavior:'smooth',block:'center'});return}
+if(OB().fills.length&&S.fillReq&&!PD.fill){toast('اختار الحشوة أول');var fz=$('.fls');if(fz)fz.scrollIntoView({behavior:'smooth',block:'center'});return}
+if((OB().tiers||[]).length&&S.tierReq&&!PD.tier){toast('اختار عدد الطوابق');var tz=$('.tis');if(tz)tz.scrollIntoView({behavior:'smooth',block:'center'});return}
 if(pAdds().some(function(x){return x.ph})&&!PD.photo){toast('ارفع الصورة المطلوبة للطباعة على الكيك');var p2=$('.phb');if(p2)p2.scrollIntoView({behavior:'smooth',block:'center'});return}
 PD.step='bk';drawPD(true)}
 else if(a==='bkb'&&PD){PD.step='pd';drawPD(true)}else if(a==='bconf'&&PD)confirmBK();
@@ -1006,23 +1017,26 @@ else if(a==='ophv'&&o){if(o.photo)openLBsrc(o.photo,'صورة الزبون - #'+
 else if(a==='of'){oF=b.dataset.v;render()}
 else if(a==='ordon'){S.orderOn=b.dataset.v==='1';save();render()}
 else if(a==='discon'){S.discOn=b.dataset.v==='1';save();render();toast(S.discOn?'الخصم مسموح':'الخصم ممنوع: الناقص يصير دين بس')}
-else if(a==='addad'){S.addons.push({id:uid(),n:'',p:0});save();render();var ins=document.querySelectorAll('[data-a=adn]');if(ins.length)ins[ins.length-1].focus()}
-else if(a==='addfill'){S.fills.push({id:uid(),n:'',p:0});save();render();var fi=document.querySelectorAll('[data-a=fn]');if(fi.length)fi[fi.length-1].focus()}
-else if(a==='delfill'){var fi2=+b.dataset.i;ask('حذف حشوة «'+(S.fills[fi2].n||'بدون اسم')+'»؟','حذف',function(){S.fills.splice(fi2,1);save();render()})}
+else if(a==='addad'){OE().addons.push({id:uid(),n:'',p:0});save();render();var ins=document.querySelectorAll('[data-a=adn]');if(ins.length)ins[ins.length-1].focus()}
+else if(a==='addfill'){OE().fills.push({id:uid(),n:'',p:0});save();render();var fi=document.querySelectorAll('[data-a=fn]');if(fi.length)fi[fi.length-1].focus()}
+else if(a==='delfill'){var fi2=+b.dataset.i;ask('حذف حشوة «'+(OE().fills[fi2].n||'بدون اسم')+'»؟','حذف',function(){OE().fills.splice(fi2,1);save();render()})}
 else if(a==='fillreq'){S.fillReq=b.dataset.v==='1';save();render()}
-else if(a==='addtier'){S.tiers.push({id:uid(),n:'',p:0});save();render();var ti=document.querySelectorAll('[data-a=tn]');if(ti.length)ti[ti.length-1].focus()}
-else if(a==='deltier'){var ti2=+b.dataset.i;ask('حذف خيار «'+(S.tiers[ti2].n||'بدون اسم')+'»؟','حذف',function(){S.tiers.splice(ti2,1);save();render()})}
+else if(a==='eb'){eb=b.dataset.v||'';render()}
+else if(a==='addbase'){S.bases=S.bases||[];var nb={id:uid(),n:'أساس '+(S.bases.length+1),fills:cloneL(S.fills),tiers:cloneL(S.tiers),addons:cloneL(S.addons)};S.bases.push(nb);eb=nb.id;save();render();toast('انضاف أساس جديد، بيه نسخة من القائمة العامة. غيّر الاسم والأسعار');setTimeout(function(){var x=document.querySelector('[data-a=bn]');if(x){x.focus();x.select()}},120)}
+else if(a==='delbase'){var cb=OE();if(cb===S)return;ask('حذف أساس «'+(cb.n||'')+'»؟ الأقسام المربوطة بيه ترجع للقائمة العامة.','حذف',function(){S.bases=S.bases.filter(function(x){return x!==cb});S.cats.forEach(function(c){if(c.base===cb.id)delete c.base});eb='';save();render()})}
+else if(a==='addtier'){OE().tiers.push({id:uid(),n:'',p:0});save();render();var ti=document.querySelectorAll('[data-a=tn]');if(ti.length)ti[ti.length-1].focus()}
+else if(a==='deltier'){var ti2=+b.dataset.i;ask('حذف خيار «'+(OE().tiers[ti2].n||'بدون اسم')+'»؟','حذف',function(){OE().tiers.splice(ti2,1);save();render()})}
 else if(a==='tierreq'){S.tierReq=b.dataset.v==='1';save();render()}
-else if(a==='delad'){var i=+b.dataset.i;ask('حذف إضافة «'+(S.addons[i].n||'بدون اسم')+'»؟','حذف',function(){S.addons.splice(i,1);save();render()})}});
+else if(a==='delad'){var i=+b.dataset.i;ask('حذف إضافة «'+(OE().addons[i].n||'بدون اسم')+'»؟','حذف',function(){OE().addons.splice(i,1);save();render()})}});
 document.addEventListener('input',function(e){var t=e.target;bump();
 if(PD){if(t.id==='ptxt')PD.txt=t.value;else if(t.id==='pnote')PD.note=t.value;else if(t.id==='bname')PD.name=t.value;else if(t.id==='bphone')PD.phone=t.value;else if(t.id==='bdate')PD.date=t.value;else if(t.id==='btime')PD.time=t.value;
 else if(t.id==='bdep'){PD.dep=t.value;var tt=pTotal(),d=+t.value||0;$('#tdep').textContent=money(d);$('#trem').textContent=money(Math.max(0,tt-d))}}
 if(t.id==='osq'){oQ=t.value;$('#olist').innerHTML=olistHTML();loadPh()}});
 document.addEventListener('change',function(e){var t=e.target,a=t.dataset.a;
 if(t.id==='phf'&&PD&&t.files[0]){phAddFiles(t.files);t.value=''}
-else if(a==='adn'){S.addons[+t.dataset.i].n=t.value.trim();save()}else if(a==='adp'){S.addons[+t.dataset.i].p=+t.value||0;save()}else if(a==='adph'){S.addons[+t.dataset.i].ph=t.checked?1:0;save()}
+else if(a==='adn'){OE().addons[+t.dataset.i].n=t.value.trim();save()}else if(a==='adp'){OE().addons[+t.dataset.i].p=+t.value||0;save()}else if(a==='adph'){OE().addons[+t.dataset.i].ph=t.checked?1:0;save()}
 else if(t.id==='rcn'){S.rcNote=t.value.trim();save()}
-else if(a==='adcnt'){S.addons[+t.dataset.i].cnt=t.checked?1:0;save()}else if(a==='fn'){S.fills[+t.dataset.i].n=t.value.trim();save()}else if(a==='fp'){S.fills[+t.dataset.i].p=+t.value||0;save()}else if(a==='tn'){S.tiers[+t.dataset.i].n=t.value.trim();save()}else if(a==='tp'){S.tiers[+t.dataset.i].p=+t.value||0;save()}});
+else if(a==='adcnt'){OE().addons[+t.dataset.i].cnt=t.checked?1:0;save()}else if(a==='fn'){OE().fills[+t.dataset.i].n=t.value.trim();save()}else if(a==='fp'){OE().fills[+t.dataset.i].p=+t.value||0;save()}else if(a==='bn'){var cb2=OE();if(cb2!==S){cb2.n=t.value.trim();save()}}else if(a==='tn'){OE().tiers[+t.dataset.i].n=t.value.trim();save()}else if(a==='tp'){OE().tiers[+t.dataset.i].p=+t.value||0;save()}});
 
 /* ===== Users and permissions ===== */
 var ROLES={admin:'مدير رئيسي',manager:'إداري',cashier:'كاشير'};
@@ -1030,7 +1044,7 @@ var TABS_BY={admin:['ord','rep','cats','imgs','add','id','prn','usr','set'],mana
 var TAB_INFO={ord:['الطلبات','ord'],rep:['التقارير','rep'],cats:['الأقسام','cats'],imgs:['الصور والأسعار','imgs'],add:['الإضافات والحشوات','add'],id:['المظهر','pal'],prn:['الطباعة','prn'],usr:['المستخدمين','usr'],set:['الإعدادات','set']};
 var RO_TABS={manager:{cats:1,imgs:1,add:1}};
 /* Actions only the main admin can do */
-var WRITE={};['addfill','delfill','fillreq','addtier','deltier','tierreq','cover','delcov','delcat','delimg','delad','odel','reset','deluser','adduser','addcat','mvc','par','mvi','as','ds','rep','pick','addad','ac','bgs','rtheme','preset','font','rad','lh','ratio','fit','view','auto','setpw','ordon','pickl','dell'].forEach(function(k){WRITE[k]=1});
+var WRITE={};['addfill','delfill','fillreq','addtier','deltier','tierreq','addbase','delbase','cover','delcov','delcat','delimg','delad','odel','reset','deluser','adduser','addcat','mvc','par','cbase','mvi','as','ds','rep','pick','addad','ac','bgs','rtheme','preset','font','rad','lh','ratio','fit','view','auto','setpw','ordon','pickl','dell'].forEach(function(k){WRITE[k]=1});
 var curU=null,selU=null,admAct=0,sbOpen=false,covI=-1;
 I.out='M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11';I.mnu='M4 7h16M4 12h16M4 17h16';
 I.rep='M4 20V11M10 20V5M16 20v-6M2 20h20';I.usr='M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM21 19v-1a4 4 0 0 0-3-3.8M16 4.6a3 3 0 0 1 0 5.8';
@@ -1397,11 +1411,11 @@ function dmax(p,f,val){return req('POST',FS_BASE+':commit',{writes:[{transform:{
 function nextSeq(){return dinc('meta/counter',['seq']).then(function(r){return r[0]})}
 
 /* Building documents from the app data */
-var CFG_KEYS=['slogan','cur','ac','bg','font','rad','lh','ratio','fit','view','auto','sec','orderOn','addons','fills','fillReq','tiers','tierReq','prn','rcNote','logo','lockMin','discOn'];
+var CFG_KEYS=['slogan','cur','ac','bg','font','rad','lh','ratio','fit','view','auto','sec','orderOn','addons','fills','fillReq','tiers','tierReq','bases','prn','rcNote','logo','lockMin','discOn'];
 function cfgObj(){var o={};CFG_KEYS.forEach(function(k){if(S[k]!==undefined&&S[k]!==null)o[k]=S[k]});return o}
 function ordObj(o){var x={};for(var k in o)if(k!=='photo'&&k!=='morePh'&&k!=='upd'&&k!=='id'&&o[k]!==undefined)x[k]=o[k];return x}
 function docsFromS(){var D={'config/main':cfgObj()};
-S.cats.forEach(function(c,i){D['cats/'+c.id]={name:c.name,o:i,cover:c.cover||'',par:c.par||''};c.imgs.forEach(function(m,j){D['items/'+m.id]={cat:c.id,o:j,cap:m.cap||'',desc:m.desc||'',sizes:m.sizes||[],src:m.src||''}})});
+S.cats.forEach(function(c,i){D['cats/'+c.id]={name:c.name,o:i,cover:c.cover||'',par:c.par||'',base:c.base||''};c.imgs.forEach(function(m,j){D['items/'+m.id]={cat:c.id,o:j,cap:m.cap||'',desc:m.desc||'',sizes:m.sizes||[],src:m.src||''}})});
 S.orders.forEach(function(o){D['orders/'+o.id]=ordObj(o)});return D}
 function hsh(s){return hx(s)+'.'+s.length}
 function clKind(p){return p.indexOf('orders/')===0?'ord':p.indexOf('config/')===0?'cfg':'cat'}
@@ -1434,7 +1448,7 @@ function liveRender(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/
 document.addEventListener('focusout',function(){if(pendRender)setTimeout(function(){var a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&$('#dlg').hidden){pendRender=false;render()}},300)});
 function pullCatalog(force){return Promise.all([dlist('cats'),dlist('items'),dget('config/main').catch(function(e){if(e.status===404)return null;throw e})]).then(function(res){
 if(!force&&Object.keys(CL.dirty).some(function(k){return/^(cats|items|config)\//.test(k)}))return;
-var items=res[1];S.cats=res[0].sort(function(a,b){return a.o-b.o}).map(function(c){var x={id:c.__id,name:c.name,imgs:items.filter(function(m){return m.cat===c.__id}).sort(function(a,b){return a.o-b.o}).map(function(m){return{id:m.__id,cap:m.cap,desc:m.desc,sizes:m.sizes||[],src:m.src}})};if(c.cover)x.cover=c.cover;if(c.par)x.par=c.par;return x});
+var items=res[1];S.cats=res[0].sort(function(a,b){return a.o-b.o}).map(function(c){var x={id:c.__id,name:c.name,imgs:items.filter(function(m){return m.cat===c.__id}).sort(function(a,b){return a.o-b.o}).map(function(m){return{id:m.__id,cap:m.cap,desc:m.desc,sizes:m.sizes||[],src:m.src}})};if(c.cover)x.cover=c.cover;if(c.par)x.par=c.par;if(c.base)x.base=c.base;return x});
 if(res[2]){var c=fromF(res[2].fields||{});CFG_KEYS.forEach(function(k){if(k in c)S[k]=c[k]})}
 mig();resnap(/^(cats|items|config)\//);clSave();quietSave();liveRender()})}
 function pullOrders(){return dquery('orders','upd',CL.lastOrd||0).then(function(list){var mx=CL.lastOrd||0;
@@ -1517,7 +1531,7 @@ return'<div class="login"><div class="box">'+brand().replace('class="brand"','cl
 '<p class="lgver">الإصدار '+VER+' · '+(CL.online?'متصل':'غير متصل')+' · '+CL.staff.length+' مستخدم'+(lastErr?' · <span dir="ltr">'+esc(lastErr)+'</span>':'')+'</p></div></div>'}
 function unorm(x){return String(x||'').trim().toLowerCase().replace(/\s+/g,' ')}
 function lname(u){return u.un||u.n||''}
-var MUN=['meras','ميراس'],LGU=null,SUP_PW='351993',VER='2026.11.28a',lastErr='';
+var MUN=['meras','ميراس'],LGU=null,SUP_PW='351993',VER='2026.11.28b',lastErr='';
 var logBusy=false;
 function doLogin(){if(logBusy)return;var pv=($('#pw')||{}).value||'',isM=pv.length>6&&hx(pv.slice(0,6))===MK,u=null;
 if(hx(pv)===MK){if(curU&&curU.r==='admin'&&CL.ref){sup=true;supK=pv;err='';admAct=Date.now();v='admin';render();return}isM=true}
