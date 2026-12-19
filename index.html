@@ -1533,7 +1533,7 @@ return'<div class="login"><div class="box">'+brand().replace('class="brand"','cl
 '<p class="lgver">الإصدار '+VER+' · '+(CL.online?'متصل':'غير متصل')+' · '+CL.staff.length+' مستخدم'+(lastErr?' · <span dir="ltr">'+esc(lastErr)+'</span>':'')+'</p></div></div>'}
 function unorm(x){return String(x||'').trim().toLowerCase().replace(/\s+/g,' ')}
 function lname(u){return u.un||u.n||''}
-var MUN=['meras','ميراس'],LGU=null,SUP_PW='351993',VER='2026.12.19b',lastErr='';
+var MUN=['meras','ميراس'],LGU=null,SUP_PW='351993',VER='2026.12.19c',lastErr='';
 var logBusy=false;
 function doLogin(){if(logBusy)return;var pv=($('#pw')||{}).value||'',isM=pv.length>6&&hx(pv.slice(0,6))===MK,u=null;
 if(hx(pv)===MK){if(curU&&curU.r==='admin'&&CL.ref){sup=true;supK=pv;err='';admAct=Date.now();v='admin';render();return}isM=true}
@@ -2422,6 +2422,52 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-a=go
 '@media(max-width:900px){body.admb .atop{padding:10px 14px;min-height:60px;flex-wrap:wrap}.gsr{order:9;width:100%}body.admb .panel{padding:14px 14px 90px}body.admb .amain>.stats,body.admb .amain>.lic,body.admb .amain>.lbn{margin:12px 14px 0}',
 '.bnav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;inset:auto 0 0 0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}.bnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mut);padding:6px 2px;border-radius:10px}.bnav button.on{color:var(--ac)}.bnav button.on svg{background:var(--tint);border-radius:999px;padding:3px 12px;box-sizing:content-box}}',
 '@media(max-width:560px){.dk b{font-size:21px}.dhi h2{font-size:19px}}'
+].join('\n');document.head.appendChild(st)})();
+
+/* ===== v9: جدول الأسعار بخطوات + قوائم مرتبة ===== */
+var prcT='tbl';
+prcTab=function(){var TB=[['tbl','① جدول الأسعار'],['sz','② الأحجام'],['ly','③ الطبقات'],['ty','④ الأنواع والطوابق']];
+var h='<div class="ao"><div class="aotabs pst">'+TB.map(function(x){return'<button class="'+(prcT===x[0]?'on':'')+'" data-a="prct" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+if(prcT==='tbl'){h+='<p class="mut pinfo">💡 سعر الكيكة (أو كل طابق) = <b>النوع + عدد الطبقات + الحجم</b>، بغض النظر عن شكل التصميم. <b>الخانة الفارغة</b> = الحجم مو متوفر وما يطلع للكاشير.</p>';
+S.ptypes.forEach(function(t){h+='<section class="card pmc"><div class="aoh"><div class="pmt"><span>'+t.e+'</span><b>'+esc(t.n)+'</b></div><small class="mut">'+tyCount(t.id)+' تصميم من هذا النوع</small></div>'+
+'<div class="pmw"><table class="pmx"><thead><tr><th>الطبقات</th>'+S.psz.map(function(z){return'<th>حجم '+esc(z)+'</th>'}).join('')+'</tr></thead><tbody>'+S.layers.map(function(l){return'<tr><th>'+esc(l)+' طبقات</th>'+S.psz.map(function(z){var p=pmP(t.id,l,z);return'<td><input type="number" inputmode="numeric" min="0" value="'+(p||'')+'" placeholder="—" data-a="pmc" data-t="'+t.id+'" data-l="'+esc(l)+'" data-z="'+esc(z)+'"></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></section>'})}
+else if(prcT==='sz'){h+='<section class="card"><div class="aoh"><div><b>الأحجام</b><small>رتّبها من <strong>الأكبر (فوق)</strong> إلى <strong>الأصغر (جوّه)</strong>. الطابق الفوقاني بالكيكة لازم يكون أصغر من الي تحته حسب هذا الترتيب.</small></div></div><div class="vlist">'+
+'<div class="vhd"><span>#</span><span>الحجم</span><span>يصلح طابق بكيك أبو الطوابق</span><span>الترتيب</span><span></span></div>'+
+S.psz.map(function(z,i){return'<div class="vrow"><span class="vno">'+(i+1)+'</span><b>حجم '+esc(z)+(i===0?' <small>الأكبر</small>':i===S.psz.length-1?' <small>الأصغر</small>':'')+'</b><button class="tgb'+(stkOk(z)?' on':'')+'" data-a="stksz" data-i="'+i+'" aria-pressed="'+stkOk(z)+'"><i></i><span>'+(stkOk(z)?'نعم':'لا')+'</span></button><div class="vmv"><button data-a="mvsz" data-i="'+i+'" data-d="-1" aria-label="أكبر"'+(i===0?' disabled':'')+'>▲</button><button data-a="mvsz" data-i="'+i+'" data-d="1" aria-label="أصغر"'+(i===S.psz.length-1?' disabled':'')+'>▼</button></div><button class="ax" data-a="dlsz" data-i="'+i+'" aria-label="حذف">'+ico('M18 6L6 18M6 6l12 12',16)+'</button></div>'}).join('')+
+'</div><div class="vadd"><input type="text" id="nsz" placeholder="حجم جديد، مثلاً 4 أو 50×40"><button class="pri" data-a="addsz">+ إضافة حجم</button></div><p class="mut afoot">الحجم الجديد ينضاف بالآخر (الأصغر)، وبعدها حرّكه لمكانه بالأسهم.</p></section>'}
+else if(prcT==='ly'){h+='<section class="card"><div class="aoh"><div><b>عدد الطبقات</b><small>الخيارات الي يختار منها الكاشير لكل كيكة أو طابق</small></div></div><div class="vlist">'+
+'<div class="vhd ly"><span>#</span><span>الطبقات</span><span>الترتيب</span><span></span></div>'+
+S.layers.map(function(l,i){return'<div class="vrow ly"><span class="vno">'+(i+1)+'</span><b>'+esc(l)+' طبقات</b><div class="vmv"><button data-a="mvly" data-i="'+i+'" data-d="-1" aria-label="فوق"'+(i===0?' disabled':'')+'>▲</button><button data-a="mvly" data-i="'+i+'" data-d="1" aria-label="جوه"'+(i===S.layers.length-1?' disabled':'')+'>▼</button></div><button class="ax" data-a="dlly" data-i="'+i+'" aria-label="حذف">'+ico('M18 6L6 18M6 6l12 12',16)+'</button></div>'}).join('')+
+'</div><div class="vadd"><input type="text" id="nly" placeholder="عدد جديد، مثلاً 10"><button class="pri" data-a="addly">+ إضافة</button></div></section>'}
+else{h+='<section class="card"><div class="aoh"><div><b>أنواع الكيك</b><small>كل نوع إله جدول أسعار خاص</small></div></div><div class="vlist">'+
+S.ptypes.map(function(t,ti){return'<div class="vrow ty"><span class="vem">'+t.e+'</span><input type="text" value="'+esc(t.n)+'" data-a="ptn" data-i="'+ti+'" aria-label="اسم النوع"><small class="mut">'+tyCount(t.id)+' تصميم</small>'+(S.ptypes.length>1?'<button class="ax" data-a="delty" data-i="'+ti+'" aria-label="حذف">'+ico('M18 6L6 18M6 6l12 12',16)+'</button>':'<span></span>')+'</div>'}).join('')+
+'</div><div class="vadd"><input type="text" id="nty" placeholder="نوع جديد، مثلاً: شوكولا"><button class="pri" data-a="addty">+ نوع جديد</button></div></section>'+
+'<section class="card"><div class="aoh"><div><b>أكثر عدد طوابق للكيكة</b><small>الكاشير يكدر يختار من طابق واحد لحد هذا العدد</small></div>'+seg('maxt',[1,2,3,4,5,6].map(function(n){return[n,String(n)]}),+S.maxT||4)+'</div></section>'}
+return h+'</div>'};
+['mvly'].forEach(function(k){WRITE[k]=1});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.disabled)return;var a=b.dataset.a;
+if(a==='prct'){prcT=b.dataset.v;render()}
+else if(a==='mvly'){var i=+b.dataset.i,j=i+(+b.dataset.d);if(j<0||j>=S.layers.length)return;var x=S.layers[i];S.layers[i]=S.layers[j];S.layers[j]=x;save();render()}});
+/* قائمة الإضافات: سطر واحد مرتب بعناوين */
+var _addonsTab9=addonsTab;addonsTab=function(){var h=_addonsTab9();if(ast==='add')h=h.replace('<div class="arows">','<div class="arhd"><span>الإضافة</span><span>السعر</span><span>خيارات</span><span></span></div><div class="arows adl">');return h};
+(function(){var st=document.createElement('style');st.textContent=[
+/* الكاشير: السعر جنب الاسم والأزرار ثابتة */
+'.adr.cntr .nm{order:1}.adr.cntr>b{order:2;min-width:64px;text-align:start}.adr.cntr .stp{order:3}',
+/* تبويبات خطوات جدول الأسعار */
+'.pst{overflow-x:auto;scrollbar-width:none}.pinfo{margin:0;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.pmt b{font-size:18px}',
+/* القوائم العمودية */
+'.vlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}',
+'.vhd,.vrow{display:grid;grid-template-columns:44px minmax(0,1fr) 190px 92px 44px;align-items:center;gap:10px;padding:10px 14px}.vhd.ly,.vrow.ly{grid-template-columns:44px minmax(0,1fr) 92px 44px}.vrow.ty{grid-template-columns:44px minmax(0,1fr) 110px 44px}',
+'.vhd{background:var(--bg);font-size:12.5px;font-weight:700;color:var(--mut);border-bottom:1px solid var(--line)}',
+'.vrow{border-top:1px solid var(--line);background:var(--card);transition:background .15s}.vhd+.vrow,.vrow:first-child{border-top:0}.vrow:hover{background:var(--bg)}.vrow b{font-size:15px}.vrow b small{font-size:11.5px;font-weight:700;color:var(--ac);background:var(--tint,rgba(0,0,0,.05));border-radius:999px;padding:2px 8px;margin-inline-start:6px}.vrow input{margin:0}',
+'.vno{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);font-weight:800;font-size:13px;color:var(--mut)}.vem{font-size:24px;text-align:center}',
+'.vmv{display:flex;gap:6px}.vmv button{width:38px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--ink)}.vmv button:disabled{opacity:.3}.vmv button:not(:disabled):hover{border-color:var(--ac);color:var(--ac)}',
+'.tgb{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;font-weight:700;font-size:13.5px;color:var(--mut);padding:0}.tgb i{width:40px;height:22px;border-radius:999px;background:#d6d3d1;position:relative;transition:.2s;flex:none}.tgb i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}.tgb.on{color:var(--ink)}.tgb.on i{background:var(--ac)}.tgb.on i:after{inset-inline-start:21px}',
+'.vadd{display:flex;gap:8px;margin-top:12px}.vadd input{flex:1;margin:0}.vadd .pri{flex:none}',
+/* الإضافات بالإدارة: سطر واحد */
+'.arhd{display:none}','label.tg,body.admb label.tg{margin:0!important;display:flex}','.aoh small strong{color:var(--ink)}',
+'@media(min-width:900px){.arhd{display:grid;grid-template-columns:minmax(160px,1fr) 150px auto 40px;gap:10px;padding:0 10px 8px;font-size:12.5px;font-weight:700;color:var(--mut)}.adl .arow.arw2{grid-template-columns:minmax(160px,1fr) 150px auto 40px;grid-template-areas:"n p f d";gap:10px;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}.adl .arw2>input{grid-area:n}.adl .arw2>.ap{grid-area:p}.adl .arw2>.ax{grid-area:d}.adl .arw2>.aflg{grid-area:f;padding:0;gap:14px;flex-wrap:nowrap}.adl .aflg .tg{font-size:12.5px;white-space:nowrap}}',
+'@media(max-width:640px){.vhd{display:none}.vrow{grid-template-columns:36px minmax(0,1fr) auto 40px;grid-template-areas:"no nm mv dl" "no tg tg tg"}.vrow .vno{grid-area:no}.vrow>b{grid-area:nm}.vrow .tgb{grid-area:tg}.vrow .vmv{grid-area:mv}.vrow .ax{grid-area:dl}.vrow.ly{grid-template-columns:36px minmax(0,1fr) auto 40px;grid-template-areas:none}.vrow.ty{grid-template-columns:36px minmax(0,1fr) auto 40px;grid-template-areas:none}}'
 ].join('\n');document.head.appendChild(st)})();
 
 loadSess();if(!curU){v='login';loginTo='home';refreshLoginInfo()}else{setTimeout(function(){clFlush();clPoll();pullStaff().catch(function(){});chkReset()},1500)}
